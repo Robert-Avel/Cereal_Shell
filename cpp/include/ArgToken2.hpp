@@ -54,6 +54,7 @@ namespace cs {
 
     using PositionalArgList = std::vector<cs::PositionalArgToken>;
     using NamedArgList = std::unordered_map<std::string, cs::NamedArgToken>;
+    using FlagArgList = std::unordered_map<std::string, bool>;
 }
 
 #endif

@@ -74,6 +74,7 @@ cs::PStatus cs::Parser::loopKeyArg(cs::LexemasVctr& lxr, cs::LexemasVctr::const_
             }
         case T_NULL:
             return LEXER_ERROR;
+        case T_ASTERISK:
         case T_SEMI_COLON:
         case T_EOF:
             return EXPECTED_EXPRESSION;
@@ -91,6 +92,9 @@ void cs::Parser::loopNegativeNum(cs::LexemasVctr::const_iterator& cursor, cs::Fu
     cursor++;
 }
 
+void loopFlagArg(cs::LexemasVctr& lxr, cs::LexemasVctr::const_iterator& cursor, cs::Function& fn) {
+
+}
 
 cs::PStatus cs::Parser::loopFunction(std::string& name, cs::LexemasVctr& lxr, cs::LexemasVctr::const_iterator& cursor) {
     cs::Function f(name);
@@ -126,6 +130,13 @@ cs::PStatus cs::Parser::loopFunction(std::string& name, cs::LexemasVctr& lxr, cs
                 }
                 else {r = cs::EXPECTED_EXPRESSION;}
                 break;
+            case cs::T_ASTERISK:
+		      if (LtokenNext(cursor) == cs::T_TEXT) {
+		            cursor++;
+		            loopFlagArg(lxr, cursor, f);
+		      }
+		      else {r = cs::EXPECTED_EXPRESSION;}
+		      break;
             case cs::T_NULL:
                 r = cs::LEXER_ERROR;
                 break;

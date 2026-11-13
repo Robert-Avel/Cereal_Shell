@@ -17,7 +17,8 @@ namespace cs
         T_EOF, //on '\0'        5
         T_TRUE, // boolean 1    6
         T_FALSE, // boolean 0   7
-        T_UNSIGNED_NUM //       8
+        T_UNSIGNED_NUM, //      8
+        T_ASTERISK // asterisco 9
     };
 
 

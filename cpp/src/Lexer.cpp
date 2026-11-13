@@ -118,6 +118,9 @@ int cs::Lexer::start() {
             case ';':
                 newLexemas(T_SEMI_COLON);
                 break;
+            case '*':
+                newLexemas(T_ASTERISK);
+                break;
             case '"':
                 QuotesTextLoop();
                 continue;
