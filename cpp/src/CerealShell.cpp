@@ -7,37 +7,37 @@
 #include "Wrapper.hpp"
 
 
-static void printError(cs::PStatus err) {
+static void printError(cs::PStatus err, std::string input_head) {
     switch (err) {
         case cs::FAIL:
-            printf(FG_RED CEREAL_INPUT_HEAD" Fatal Error" RESET "\n");
+            std::cout << FG_RED << input_head << " Fatal Error" << RESET << "\n";
             break;
         case cs::EXPECTED_NAME_FUNCTION:
-            printf(FG_RED CEREAL_INPUT_HEAD" Syntax Error: Expected Name Function" RESET "\n");
+            std::cout << FG_RED << input_head << " Syntax Error: Expected Name Function" << RESET << "\n";
             break;
         case cs::LEXER_ERROR:
-            printf(FG_RED CEREAL_INPUT_HEAD" Lexer Error: Invalid Expression" RESET "\n");
+            std::cout << FG_RED << input_head << " Lexer Error: Invalid Expression" << RESET << "\n";
             break;
         case cs::EXPECTED_SEMI_COLON:
-            printf(FG_RED CEREAL_INPUT_HEAD" Syntax Error: Expected Semi Colon" RESET "\n");
+            std::cout << FG_RED << input_head << " Syntax Error: Expected Semi Colon" << RESET << "\n";
             break;
         case cs::KW_ARGS_ONLY_ERROR:
-            printf(FG_RED CEREAL_INPUT_HEAD" Syntax Error: Positional Args after Named Args are not allowed" RESET "\n");
+            std::cout << FG_RED << input_head << " Syntax Error: Positional Args after Named Args are not allowed" << RESET << "\n";
             break;
         case cs::EXPECTED_EXPRESSION:
-            printf(FG_RED CEREAL_INPUT_HEAD" Syntax Error: Expected Expression" RESET "\n");
+            std::cout << FG_RED << input_head << " Syntax Error: Expected Expression" << RESET << "\n";
             break;
         case cs::DASH_WITH_UNSIGNED:
-            printf(FG_RED CEREAL_INPUT_HEAD" Syntax Error: Cannot convert in negative number with unsigned" RESET "\n");
+            std::cout << FG_RED << input_head << " Syntax Error: Cannot convert in negative number with unsigned" << RESET << "\n";
             break;
         case cs::NOT_FOUND:
-            printf(FG_RED CEREAL_INPUT_HEAD" Function Not Found in System" RESET "\n");
+            std::cout << FG_RED << input_head << " Function Not Found in System" << RESET << "\n";
             break;
         case cs::FUNCTION_NULL:
-            printf(FG_RED CEREAL_INPUT_HEAD" Function Found, but not exectuted! (NULL function)" RESET "\n");
+            std::cout << FG_RED << input_head << " Function Found, but not exectuted! (NULL function)" << RESET << "\n";
             break;
         case cs::NO_INPUT:
-            printf(FG_RED CEREAL_INPUT_HEAD" No input!" RESET "\n");
+            std::cout << FG_RED << input_head << " No input!" << RESET << "\n";
             break;
         case cs::CONTINUE:
         case cs::SUCCESS:
@@ -80,14 +80,14 @@ cs::PStatus cs::CerealShell::start(std::string input) {
     return cs::SUCCESS;
 }
 
-void cs::CerealShell::initLoop() {
+void cs::CerealShell::initLoop(std::string input_head) {
     std::string in;
     while (1) {
-        printf(FG_BLUE CEREAL_INPUT_HEAD RESET);
+        std::cout << FG_BLUE << input_head << RESET;
         std::getline(std::cin, in);
 
         if(in == "quit") {break;}
         auto end = this->start(in);
-        if(end != cs::SUCCESS) {printError(end);}
+        if(end != cs::SUCCESS) {printError(end, input_head);}
     }
 }

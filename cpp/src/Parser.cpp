@@ -93,7 +93,8 @@ void cs::Parser::loopNegativeNum(cs::LexemasVctr::const_iterator& cursor, cs::Fu
 }
 
 void loopFlagArg(cs::LexemasVctr& lxr, cs::LexemasVctr::const_iterator& cursor, cs::Function& fn) {
-
+	fn.newFlagArg(cursor->getVar());
+	cursor++;
 }
 
 cs::PStatus cs::Parser::loopFunction(std::string& name, cs::LexemasVctr& lxr, cs::LexemasVctr::const_iterator& cursor) {

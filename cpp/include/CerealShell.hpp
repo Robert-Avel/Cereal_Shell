@@ -4,7 +4,6 @@
 #include "Wrapper.hpp"
 #include "Function.hpp"
 
-#define CEREAL_INPUT_HEAD "<Cereal_Shell_> "
 
 #define CS_BOOL BOOL
 #define CS_STRING STRING
@@ -26,6 +25,6 @@ namespace cs
             WrapperFunction* getFunction(const std::string& name);
             bool newFunction(std::string name, WrapperFunction f);
             cs::PStatus start(std::string input);
-            void initLoop();
+            void initLoop(std::string input_head = "<Cereal_Shell_> ");
     };
 };

@@ -70,6 +70,8 @@
     const _TYPE_EXTEND_ENUM(type) r = function_name caller ;  \
     std::cout << r << '\n'; \
 
+#define CPP_ARG_FLAG(flag) \
+      const bool c##flag = f.getFlagArg( #flag ); \
 
 #define CPP_ARG_ASSEMBLY_NAMED(name, type) \
     _ARG_NAMED(name) \
