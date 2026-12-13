@@ -92,6 +92,7 @@ void cs::Lexer::IntegerLoop() {
                 return;
             case 'U':
                 newLexemas(LexemasToken::T_UNSIGNED_NUM, {mark, cursor});
+                cursor++;
                 return;
             default:
                 if(!isdigit(ichar(cursor))) {
@@ -133,7 +134,10 @@ int cs::Lexer::start() {
                     IntegerLoop();
                     continue;
                 }
-                else continue;
+                else {
+                	newLexemas(T_NULL);
+                 	break;
+                }
         }
         cursor++;
     };

@@ -1,10 +1,16 @@
 #include "Function.hpp"
 #include "CerealShell.hpp"
 #include "Lexer.hpp"
+#include "PStatus.hpp"
 #include "Parser.hpp"
+#include <cstddef>
+#include <cstdlib>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include "Wrapper.hpp"
+#include <readline/readline.h>
+#include <readline/history.h>
 
 
 static void printError(cs::PStatus err, std::string input_head) {
@@ -81,13 +87,20 @@ cs::PStatus cs::CerealShell::start(std::string input) {
 }
 
 void cs::CerealShell::initLoop(std::string input_head) {
-    std::string in;
+	std::string input_std;
+    char* input_c = NULL;
     while (1) {
-        std::cout << FG_BLUE << input_head << RESET;
-        std::getline(std::cin, in);
+        std::stringstream input_heaf_buffer;
+        input_heaf_buffer << FG_BLUE << input_head << RESET;
+        input_c = readline(input_heaf_buffer.str().c_str());
 
-        if(in == "quit") {break;}
-        auto end = this->start(in);
+        if(input_c == NULL) {printError(FAIL, input_head);}
+        add_history(input_c);
+        input_std = input_c;
+        free(input_c); input_c = NULL;
+
+        if(input_std == "quit") {break;}
+        auto end = this->start(input_std);
         if(end != cs::SUCCESS) {printError(end, input_head);}
     }
 }
