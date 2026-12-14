@@ -25,22 +25,13 @@ P_HEADER_CPP := Wrapper.hpp CerealShell.hpp Function.hpp PStatus.hpp ArgToken2.h
 P_HEADER_CPP_PATH := $(patsubst %.hpp, cpp/include/%.hpp, $(P_HEADER_CPP))
 P_HEADER_C_PATH := $(patsubst %.h, c/include/%.h, $(P_HEADER_C))
 
-LIB_OBJ := libCerealShell.a
+LIB_OBJ := libCerealShell.so
 LIB_NAME := CerealShell
 
 PREFIX ?= /usr/local
 
-all: $(SHARED_OBJ_C) $(SHARED_OBJ_CPP)
-	ar rcs $(LIB_OBJ) $^
-
-
-$(OBJ_DIR)/%.so: $(OBJ_DIR)/%.o
-	@mkdir -p $(dir $@)
-	$(CC) -shared $(COMPILE_FLAGS_C) -o $@ $^
-
-$(OBJ_DIR)/%+.so: $(OBJ_DIR)/%+.o
-	@mkdir -p $(dir $@)
-	$(CXX) -shared $(COMPILE_FLAGS_CPP) $(DEPENDENCE) -o $@ $^
+all: $(OBJ_C) $(OBJ_CPP)
+	ld -shared -o $(LIB_OBJ) $^
 
 
 $(OBJ_DIR)/%.o: $(SRC_C_DIR)/%.c

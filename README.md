@@ -15,6 +15,7 @@ Cereal Shell e uma biblioteca em C para interpretar comandos simples e encaminha
 - GCC ou compilador C compativel.
 - G++ ou compilador C++ compativel
 - GNU Make e `ar`.
+- GNU readline
 
 
 ## Compilacao
