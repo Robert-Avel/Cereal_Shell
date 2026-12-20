@@ -1,6 +1,8 @@
 # Cereal Shell
 
-Cereal Shell e uma biblioteca em C para interpretar comandos simples e encaminha-los a funcoes registradas pela aplicacao. O projeto separa a leitura dos tokens, a analise da sintaxe e a entrega dos argumentos para callbacks definidos pelo usuario.
+Cereal Shell e uma biblioteca em C/C++ para interpretar comandos simples e encaminha-los a funcoes registradas pela aplicacao. O projeto separa a leitura dos tokens, a analise da sintaxe e a entrega dos argumentos para callbacks definidos pelo usuario.
+
+> O porte para C foi descontinuado
 
 ## Funcionalidades
 
@@ -89,6 +91,7 @@ long soma(long esquerda, long direita)
 }
 
 CPP_FUNCTION_NEW(
+		somaw,
     soma,
     LONG,
     2,
@@ -101,7 +104,7 @@ int main(void)
 {
     cs::CerealShell cs;
 
-    cs.newFunction("soma", soma__outCShell);
+    cs.newFunction("soma", somaw);
 
     cs.start("soma 20 22;");
     return 0;
@@ -112,23 +115,26 @@ O wrapper gerado por `FUNCTION_NEW` imprime o retorno da funcao. Para callbacks 
 
 ## Sintaxe dos comandos
 
-Uma chamada tem o formato `nome argumentos;`. Os argumentos podem ser posicionais ou nomeados:
+Uma chamada tem o formato `nome argumentos..;`. Os argumentos podem ser posicionais ou nomeados:
 
 ```text
 soma 20 22;
 exibir "ola mundo";
 configurar -limite 10 -ativo true;
 primeiro; segundo;
+apagar_luz *force;
 ```
 
-Regras observaveis no lexer e no parser:
+Regras:
 
-- Texto com espacos deve ficar entre aspas duplas.
+- Texto com espacos deve ficar entre aspas duplas(`"`).
 - Valores numericos sem sufixo sao interpretados como `long`; um `U` depois do numero indica `unsigned long`, por exemplo `12U`.
 - `true` e `false` sao valores booleanos.
 - Argumentos nomeados usam `-chave valor`.
 - Depois do primeiro argumento nomeado, nao podem vir argumentos posicionais.
 - Cada chamada deve terminar com `;`.
+- Argumentos flags usam `*flag`. (Apenas C++)
+- O caracter `_` é interpretado como um caracter de texto, permitindo chamar funções com este sem usar `"`. Ex: `apagar_luz` ao inves de `"apagar_luz"` (Apenas C++)
 
 ## API principal (C)
 
@@ -155,22 +161,23 @@ Regras observaveis no lexer e no parser:
     - `initLoop()`: inicia o loop interativo que le da entrada padrao.
 
 
-## MACROS principais
+## MACROS principais (C)
 
-- `VOID_FUNCTION_NEW(function_name, n_args, caller, args...)` Cria uma função Wrapper sem tipo retorno
-    - `function_name` O nome da função principa
+- `C_VOID_FUNCTION_NEW(wrapper_name, function_name, n_args, caller, args...)` Cria uma função Wrapper sem tipo retorno
+    - `wrapper_name` O nome do wrapper
+    - `function_name` O nome da função que o wrapper chama.
     - `n_args` O número de argumentos da função
     - `caller` O Chamador da função, se não houver argumentos, o valor deve ser apenas `()`. Caso contrário, deve haver o identificador de argumento com prefixo **c** 
         - Ex1: (c0, c1, c2) = Argumento posicional 0, 1 e 2. 
         - Ex2:(cnome, cidade, cgenero) = Argumento nomeados `nome`, `idade` e `genero`.
     - `args`: os contrutores de argumentos `ARG_ASSEMBLY_POS` ou `ARG_ASSEMBLY_NAMED`.
-- `FUNCTION_NEW(function_name, return_type, n_args, caller, args...)` Cria uma função Wrapper com retorno de *tipo compativel*
+- `C_FUNCTION_NEW(wrapper_name, function_name, return_type, n_args, caller, args...)` Cria uma função Wrapper com retorno de *tipo compativel*
     - `return_type`: a Macro de Tipo compativeis
     - `...` : Os outros argumentos são identicos ao `VOID_FUNCTION_NEW`.
-- `ARG_ASSEMBLY_POS(pos, type)` Gera um argumento posicional em uma macro de geração de funções.
+- `C_ARG_ASSEMBLY_POS(pos, type)` Gera um argumento posicional em uma macro de geração de funções.
     - `pos`: identificador de posição (o primeiro argumento começa em 0)
     - `return_type`: o tipo do argumento no formato em Macro de Tipo compativeis
-- `ARG_ASSEMBLY_NAMED(name, type)` Gera um argumento nomeado em uma macro de geração de funções.
+- `C_ARG_ASSEMBLY_NAMED(name, type)` Gera um argumento nomeado em uma macro de geração de funções.
     - `pos`: identificador do argumento.
     - `return_type`: o tipo do argumento no formato em Macro de Tipo compativeis
 - Macros de Tipos Compativeis:
@@ -179,7 +186,33 @@ Regras observaveis no lexer e no parser:
     - `CS_LONG` long
     - `CS_UNSIGNED_LONG` unsigned long
 
-> Obs: As Macros de funções e argumentos, vão possuir a versão em C e C++, definidos pelo prefixo `C_` e `CPP_`, respectivamente.
+
+## MACROS principais (C++)
+
+- `CPP_VOID_FUNCTION_NEW(wrapper_name, function_name, n_args, caller, args...)` Cria uma função Wrapper sem tipo retorno
+    - `wrapper_name` O nome do wrapper
+    - `function_name` O nome da função que o wrapper chama.
+    - `n_args` O número de argumentos da função
+    - `caller` O Chamador da função, se não houver argumentos, o valor deve ser apenas `()`. Caso contrário, deve haver o identificador de argumento com prefixo **c** 
+        - Ex1: (c0, c1, c2) = Argumento posicional 0, 1 e 2. 
+        - Ex2:(cnome, cidade, cgenero) = Argumento nomeados `nome`, `idade` e `genero`.
+    - `args`: os contrutores de argumentos `ARG_ASSEMBLY_POS` ou `ARG_ASSEMBLY_NAMED`.
+- `CPP_FUNCTION_NEW(wrapper_name, function_name, return_type, n_args, caller, args...)` Cria uma função Wrapper com retorno de *tipo compativel*
+    - `return_type`: a Macro de Tipo compativeis
+    - `...` : Os outros argumentos são identicos ao `VOID_FUNCTION_NEW`.
+- `CPP_ARG_ASSEMBLY_POS(pos, type)` Gera um argumento posicional em uma macro de geração de funções.
+    - `pos`: identificador de posição (o primeiro argumento começa em 0)
+    - `return_type`: o tipo do argumento no formato em Macro de Tipo compativeis
+- `CPP_ARG_ASSEMBLY_NAMED(name, type)` Gera um argumento nomeado em uma macro de geração de funções.
+    - `pos`: identificador do argumento.
+    - `return_type`: o tipo do argumento no formato em Macro de Tipo compativeis
+- `CPP_ARG_FLAG(flag)` Gera um argumento do tipo booleano, que se torna verdadeiro se chamado, e falso na ausencia deste, através da sintaxe `*nome_da_flag)` na linha de comando.
+		- `flag`: Nome da flag que deverá ser chamada na linha de comando.
+- Macros de Tipos Compativeis:
+    - `CS_BOOL` bool
+    - `CS_STRING` std::string
+    - `CS_LONG` long
+    - `CS_UNSIGNED_LONG` unsigned long
 
 ## Organizacao
 

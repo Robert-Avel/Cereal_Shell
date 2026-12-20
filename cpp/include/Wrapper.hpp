@@ -83,16 +83,16 @@
     _VAR_POSITIONAL(pos, type) \
 
 
-#define CPP_FUNCTION_NEW(function_name, return_type, n_args, caller, args...) \
-    void function_name##__outCShell(const cs::Function& f) { \
+#define CPP_FUNCTION_NEW(wrapper_name, function_name, return_type, n_args, caller, args...) \
+    void wrapper_name (const cs::Function& f) { \
     _ARGS_CHECHER( n_args) \
     args \
     _RETURNER(return_type, function_name, caller); \
     }
 
 
-#define CPP_VOID_FUNCTION_NEW(function_name, n_args, caller, args...) \
-    void function_name##__outCShell(const cs::Function& f) { \
+#define CPP_VOID_FUNCTION_NEW(wrapper_name, function_name, n_args, caller, args...) \
+    void wrapper_name (const cs::Function& f) { \
     _ARGS_CHECHER( n_args) \
     args \
     _RETURNER_VOID(function_name, caller) \

@@ -126,7 +126,7 @@ int cs::Lexer::start() {
                 QuotesTextLoop();
                 continue;
             default:
-                if(isalpha(ichar(cursor))) {
+                if(isalpha(ichar(cursor)) || ichar(cursor) == '_') {
                     LiteralTextLoop();
                     continue;
                 }

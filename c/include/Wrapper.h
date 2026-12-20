@@ -101,16 +101,16 @@ _SET_ARG_SIGN(const bool,                   b);
     _VAR_POSITIONAL(pos, type) \
 
 
-#define C_FUNCTION_NEW(function_name, return_type, n_args, caller, args...) \
-    void __outCShell##function_name(const struct Function* f) { \
+#define C_FUNCTION_NEW(wrapper_name, function_name, return_type, n_args, caller, args...) \
+    void wrapper_name(const struct Function* f) { \
     _ARGS_CHECHER( n_args) \
     args \
     _RETURNER(return_type, function_name, caller); \
     }
 
 
-#define C_VOID_FUNCTION_NEW(function_name, n_args, caller, args...) \
-    void __outCShell##function_name(const struct Function* f) { \
+#define C_VOID_FUNCTION_NEW(wrapper_name, function_name, n_args, caller, args...) \
+    void wrapper_name(const struct Function* f) { \
     _ARGS_CHECHER( n_args) \
     args \
     _RETURNER_VOID(function_name, caller); \
