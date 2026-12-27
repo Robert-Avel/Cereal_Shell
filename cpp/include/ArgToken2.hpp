@@ -8,7 +8,18 @@
 
 namespace cs {
     using position = unsigned int;
-    using ArgVar = std::variant<long, unsigned long, std::string, bool>;
+    using ArgVar = std::variant<
+    	short,
+     	int,
+	    long,
+		long long,
+		unsigned short,
+		unsigned int,
+		unsigned long,
+		unsigned long long,
+	    std::string,
+	    bool
+    >;
 }
 
 namespace cs {
@@ -20,8 +31,16 @@ namespace cs {
             ArgToken(cs::ArgVar value_): value(value_) {}
             void setVar(cs::ArgVar v);
 
+            const short* getArg_s () const;
+            const int* getArg_i () const;
             const long* getArg_l () const;
+            const long long* getArg_ll () const;
+
+            const unsigned short* getArg_us () const;
+            const unsigned int* getArg_ui () const;
             const unsigned long* getArg_ul () const;
+            const unsigned long long* getArg_ull () const;
+
             const std::string* getArg_cc () const;
             const bool* getArg_b () const;
     };
