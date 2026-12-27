@@ -26,6 +26,20 @@ namespace cs {
     class ArgToken {
         cs::ArgVar value;
 
+        enum NumericType {
+        	NON,
+        	SHORT,
+         	INT,
+          	LONG,
+           	LONGLONG,
+           	USHORT,
+           	UINT,
+           	ULONG,
+           	ULONGLONG
+        };
+
+        NumericType getNumType() const;
+
         public:
             ArgToken() = delete;
             ArgToken(cs::ArgVar value_): value(value_) {}
@@ -43,6 +57,17 @@ namespace cs {
 
             const std::string* getArg_cc () const;
             const bool* getArg_b () const;
+
+            const short getConvertArg_s () const;
+            const int getConvertArg_i () const;
+            const long getConvertArg_l () const;
+            const long long getConvertArg_ll () const;
+            const unsigned short getConvertArg_us () const;
+            const unsigned int getConvertArg_ui () const;
+            const unsigned long getConvertArg_ul () const;
+            const unsigned long long getConvertArg_ull () const;
+
+            bool isConvertable(const NumericType to);
     };
 
 
