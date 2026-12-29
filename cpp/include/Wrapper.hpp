@@ -12,26 +12,38 @@
 #define CAT2(a, b) CAT(a, b)
 
 
-#define _BOOL_E bool
-#define _STRING_E std::string
-#define _LONG_E long
-#define _UNSIGNED_LONG_E unsigned long
+#define _BOOL_E                  bool
+#define _STRING_E                std::string
+#define _SHORT_E                 short
+#define _INT_E                   int
+#define _LONG_E                  long
+#define _LONG_LONG_E             long long
+#define _UNSIGNED_SHORT_E        unsigned short
+#define _UNSIGNED_INT_E          unsigned int
+#define _UNSIGNED_LONG_E         unsigned long
+#define _UNSIGNED_LONG_LONG_E    unsigned long long
 
 
-#define _BOOL_S b
-#define _STRING_S cc
-#define _LONG_S l
-#define _UNSIGNED_LONG_S ul
+#define _BOOL_S                  b
+#define _STRING_S                cc
+#define _SHORT_S                 s
+#define _INT_S                   i
+#define _LONG_S                  l
+#define _LONG_LONG_S             ll
+#define _UNSIGNED_SHORT_S        us
+#define _UNSIGNED_INT_S          ui
+#define _UNSIGNED_LONG_S         ul
+#define _UNSIGNED_LONG_LONG_S    ull
 
-#define _BOOL_F "%b"
-#define _STRING_F "%s"
-#define _LONG_F "%ld"
-#define _UNSIGNED_LONG_F "%lu"
+#define _BOOL_F                  "%b"
+#define _STRING_F                "%s"
+#define _LONG_F                  "%ld"
+#define _UNSIGNED_LONG_F         "%lu"
 
 
-#define _TYPE_EXTEND_ENUM(type) _##type##_E
+#define _TYPE_EXTEND_ENUM(type)  _##type##_E
 #define _TYPE_COLAPSE_ENUM(type) _##type##_S
-#define _TYPE_FORMAT_ENUM(type) _##type##_F
+#define _TYPE_FORMAT_ENUM(type)  _##type##_F
 
 
 #define _TOSTR(n) #n
@@ -50,6 +62,15 @@
     const cs::NamedArgToken* a##name = f.getNamedArg( #name ); \
     if( a##name == nullptr ) {std::cout << FG_BRIGHT_RED << "ARG " << #name << " NOT FOUND" << RESET << "\n"; return;} \
 
+
+#define _VAR_INT_CONVERTER(var, type) \
+	const _TYPE_EXTEND_ENUM(type) * b##name = CAT2( a##name ->getArg_ , _TYPE_COLAPSE_ENUM(type)) (); \
+	const _TYPE_EXTEND_ENUM(type) c##var; \
+	if (b##name == nullptr ) { \
+    	c##var = CAT2( a##var ->getConvertArg_, _TYPE_COLAPSE_ENUM(type)) (); \
+     	if (c##var == 0) {std::cout << FG_BRIGHT_RED << "ARG " << #var << " TYPE INVALID" << RESET << "\n"; return;} \
+    } \
+    const _TYPE_EXTEND_ENUM(type) c##var = *b##pos;
 
 #define _VAR_NAMED(name, type) \
     const _TYPE_EXTEND_ENUM(type) * b##name = CAT2( a##name ->getArg_ , _TYPE_COLAPSE_ENUM(type)) (); \

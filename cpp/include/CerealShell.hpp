@@ -5,10 +5,16 @@
 #include "Function.hpp"
 
 
-#define CS_BOOL BOOL
-#define CS_STRING STRING
-#define CS_LONG LONG
-#define CS_UNSIGNED_LONG UNSIGNED_LONG
+#define CS_BOOL                   BOOL
+#define CS_STRING                 STRING
+#define CS_SHORT                  SHORT
+#define CS_INT                    INT
+#define CS_LONG                   LONG
+#define CS_LONG_LONG              LONG_LONG
+#define CS_UNSIGNED_SHORT         UNSIGNED_SHORT
+#define CS_UNSIGNED_INT           UNSIGNED_INT
+#define CS_UNSIGNED_LONG          UNSIGNED_LONG
+#define CS_UNSIGNED_LONG_LONG     UNSIGNED_LONG_LONG
 
 
 namespace cs

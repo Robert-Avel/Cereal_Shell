@@ -30,7 +30,7 @@
        	case ULONGLONG:                  \
 			return (type) *getArg_ull(); \
         default:                         \
-        	throw std::exception();      \
+        	return 0;      \
 	}
 
 
